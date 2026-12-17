@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>让想象住进房间｜上视觉未来设计学院创新实验班三名大一新生夺得V2Fun「房间异想」3D AI黑客松冠军</title>
+  <style>
+    :root {
+      --wx-bg: #f3f3f5;
+      --wx-paper: #ffffff;
+      --wx-text-body: rgb(118, 113, 113);
+      --wx-text-strong: rgb(44, 44, 44);
+      --wx-text-title: #191919;
+      --wx-text-muted: rgba(0, 0, 0, 0.45);
+      --wx-link: #576b95;
+      --wx-border: #ececef;
+      --wx-accent: #111111;
+      --wx-comic-warm: #f59e0b;
+      --wx-comic-purple: #6d28d9;
+      --wx-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--wx-bg);
+      color: var(--wx-text-title);
+      font-family: var(--wx-font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 顶部预览控制栏（仅网页查看辅助，非公众号正文） */
+    .preview-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e5e5ea;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #444;
+      font-weight: 500;
+    }
+
+    .toolbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #111;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid #dcdce0;
+      background: #fff;
+      color: #444;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn:hover {
+      background: #f5f5f7;
+    }
+
+    .mode-btn.active {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+
+    /* 公众号阅读容器 */
+    .stage {
+      padding: 20px 12px 56px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .wx-shell {
+      width: 100%;
+      max-width: 677px;
+      background: var(--wx-paper);
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      transition: max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.28s ease;
+    }
+
+    .wx-shell.mobile-mode {
+      max-width: 390px;
+      border-radius: 28px;
+      border: 8px solid #1c1c1e;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+    }
+
+    /* 微信顶部状态条 */
+    .wx-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px 8px;
+      border-bottom: 1px solid #f4f4f6;
+      font-size: 14px;
+      color: #222;
+      font-weight: 500;
+    }
+
+    .wx-topbar-account {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .wx-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #111;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.5px;
+    }
+
+    /* 正文区域 */
+    .wx-article {
+      padding: 22px 20px 28px;
+    }
+
+    .wx-title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      line-height: 1.42;
+      font-weight: 600;
+      color: var(--wx-text-title);
+      letter-spacing: 0.2px;
+    }
+
+    .wx-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 20px;
+      margin-bottom: 22px;
+      color: var(--wx-text-muted);
+    }
+
+    .wx-meta .account-link {
+      color: var(--wx-link);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .wx-meta .tag-pill {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: #f2f2f5;
+      color: #666;
+    }
+
+    /* 学院顶栏视觉条（呼应参考推文极简视觉风格） */
+    .siva-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #111111;
+      color: #ffffff;
+      border-radius: 6px 6px 0 0;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .siva-banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .siva-banner-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--wx-comic-warm);
+    }
+
+    /* 单图排版 */
+    .wx-figure {
+      margin: 0 0 18px;
+    }
+
+    .wx-figure.hero-figure {
+      margin-bottom: 20px;
+    }
+
+    .wx-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .wx-figure.rounded img {
+      border-radius: 6px;
+    }
+
+    .wx-figure.hero-figure img {
+      border-radius: 0 0 6px 6px;
+    }
+
+    .wx-caption {
+      margin: 8px 0 0;
+      text-align: center;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgb(131, 125, 125);
+    }
+
+    /* 参考推文标准正文段落 */
+    .wx-p {
+      margin: 0 0 16px;
+      padding: 0;
+      font-size: 17px;
+      line-height: 1.8;
+      letter-spacing: 0.2px;
+      text-align: justify;
+      text-indent: 2em;
+      color: var(--wx-text-body);
+      word-break: break-word;
+    }
+
+    .wx-p strong {
+      color: var(--wx-text-strong);
+      font-weight: 600;
+    }
+
+    .wx-underline {
+      color: var(--wx-text-strong);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: #111111;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    /* 核心荣誉引语卡 */
+    .wx-callout {
+      margin: 18px 0 22px;
+      padding: 14px 16px;
+      background: #fafafa;
+      border-left: 3px solid #111111;
+      border-radius: 0 6px 6px 0;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--wx-text-strong);
+      font-weight: 500;
+      text-align: justify;
+    }
+
+    /* 章节标题（呼应未来设计学院极简学术+设计感） */
+    .wx-sec-header {
+      margin: 30px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e9e9ec;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wx-sec-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wx-sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #111111;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wx-sec-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: #191919;
+      letter-spacing: 0.5px;
+    }
+
+    .wx-sec-en {
+      font-size: 11px;
+      color: #9e9ea7;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* 公众号横向滑动图集（参考 Pentawards 推文核心交互组件） */
+    .wx-carousel-wrap {
+      margin: 18px 0 22px;
+      position: relative;
+    }
+
+    .wx-carousel {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      border-radius: 6px;
+      padding-bottom: 2px;
+    }
+
+    .wx-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wx-slide {
+      flex: 0 0 88%;
+      scroll-snap-align: start;
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f5f5f7;
+    }
+
+    .wx-slide.full {
+      flex: 0 0 92%;
+    }
+
+    .wx-slide img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    .wx-slide-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(17, 17, 17, 0.72);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .wx-swipe-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding: 0 2px;
+      font-size: 13px;
+      color: rgb(131, 125, 125);
+    }
+
+    .wx-swipe-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wx-swipe-arrows {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .swipe-nav-btn {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid #e0e0e5;
+      background: #fff;
+      color: #444;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .swipe-nav-btn:hover {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+
+    /* 美漫作品主视觉特别展示 */
+    .artwork-spotlight {
+      margin: 20px 0 22px;
+      border: 1px solid #ececef;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fafafa;
+    }
+
+    .artwork-spotlight img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    .artwork-meta {
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border-top: 1px solid #f0f0f2;
+    }
+
+    .artwork-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .artwork-sub {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* 实机演示视频卡片（替换原docx占位表格） */
+    .wx-video-card {
+      margin: 22px 0;
+      border: 1px solid #e6e6eb;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .wx-video-poster {
+      position: relative;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .wx-video-poster img {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      opacity: 0.86;
+    }
+
+    .wx-video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.58) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #fff;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .wx-play-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wx-play-triangle {
+      width: 0;
+      height: 0;
+      margin-left: 4px;
+      border-style: solid;
+      border-width: 9px 0 9px 16px;
+      border-color: transparent transparent transparent #ffffff;
+    }
+
+    .wx-video-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .wx-video-note {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #666;
+      background: #fafafc;
+    }
+
+    .wx-video-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #eef2ff;
+      color: #4f46e5;
+      font-weight: 600;
+    }
+
+    /* 团队分工极简名录卡片 */
+    .team-card {
+      margin: 14px 0 24px;
+      border: 1px solid #eaecef;
+      border-radius: 8px;
+      background: #fafafa;
+      overflow: hidden;
+    }
+
+    .team-row {
+      padding: 13px 16px;
+      border-bottom: 1px solid #ededf0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .team-row:last-child {
+      border-bottom: none;
+      background: #f4f4f6;
+    }
+
+    .team-member {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .team-role-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: #111;
+      color: #fff;
+    }
+
+    .team-tasks {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgb(110, 106, 106);
+    }
+
+    /* 结尾落款（对齐未来设计学院公众号尾注） */
+    .wx-credits {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed #e2e2e6;
+      font-size: 14px;
+      line-height: 1.9;
+      color: rgb(131, 125, 125);
+    }
+
+    .wx-credits p {
+      margin: 0;
+    }
+
+    /* 微信底部互动区模拟 */
+    .wx-bottom-bar {
+      margin-top: 24px;
+      padding: 14px 20px 20px;
+      border-top: 1px solid #f0f0f2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: rgba(0, 0, 0, 0.5);
+    }
+
+    .wx-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .wx-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease;
+    }
+
+    .wx-action-btn.liked {
+      color: #fa5151;
+      font-weight: 600;
+    }
+
+    /* 图片放大 Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 90vh;
+      border-radius: 6px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-cap {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 13px;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 6px 14px;
+      border-radius: 999px;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .stage {
+        padding: 0;
+      }
+      .wx-shell,
+      .wx-shell.mobile-mode {
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .toolbar-controls {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-badge">公众号排版预览</span>
+      <span>未来设计学院 · 《喵的，坏了！》黑客松夺冠新闻稿</span>
+    </div>
+    <div class="toolbar-controls">
+      <button class="mode-btn active" id="btnDesktop" type="button">电脑端 677px</button>
+      <button class="mode-btn" id="btnMobile" type="button">手机端 390px</button>
+    </div>
+  </div>
+
+  <main class="stage">
+    <article class="wx-shell" id="wxShell">
+      <header class="wx-topbar">
+        <div class="wx-topbar-account">
+          <span class="wx-avatar">SIVA</span>
+          <span>未来设计学院</span>
+        </div>
+        <span style="font-size:12px; color:#999;">微信文章预览</span>
+      </header>
+
+      <div class="wx-article">
+        <!-- 文章标题与公众号元信息 -->
+        <h1 class="wx-title">让想象住进房间｜上视觉未来设计学院创新实验班三名大一新生夺得V2Fun「房间异想」3D AI黑客松冠军</h1>
+        <div class="wx-meta">
+          <a class="account-link" href="javascript:void(0)">未来设计学院</a>
+          <span>2026年12月15日</span>
+          <span>上海</span>
+          <span class="tag-pill">原创排版</span>
+        </div>
+
+        <!-- 首图视觉（拆分原拼图左上冠军合影高清呈现 + 学院条幅） -->
+        <div class="siva-banner">
+          <span class="siva-banner-tag"><span class="siva-banner-dot"></span> SIVA 未来设计学院 · 赛事捷报</span>
+          <span>V2FUN 3D AI HACKATHON</span>
+        </div>
+        <figure class="wx-figure hero-figure">
+          <img src="images/award-trio.jpg" alt="SIVA白雪公组夺得V2Fun房间异想3D AI黑客松冠军" data-caption="SIVA白雪公组夺得V2Fun「房间异想」3D AI黑客松冠军" />
+          <figcaption class="wx-caption">SIVA白雪公组在比赛现场及颁奖环节</figcaption>
+        </figure>
+
+        <!-- 导语（对齐参考推文：首行缩进2em + 重点黑字下划线） -->
+        <p class="wx-p">
+          2026年12月12日，<strong>V2Fun「房间异想 ONE ROOM, INFINITE WORLDS」3D AI黑客松</strong>在上海模速第三空间举行。<span class="wx-underline">上海视觉艺术学院未来设计学院创新实验班三名大一新生王子豪、符紫婷、卜凡赫组成的“SIVA白雪公组”，凭借原创3D物理沙盒游戏《喵的，坏了！》（MEOW, BUSTED）夺得冠军，为学校赢得荣誉。</span>
+        </p>
+
+        <!-- 现场与颁奖横滑图集（呼应参考推文 <<< 向左滑动 交互） -->
+        <div class="wx-carousel-wrap" data-carousel="award">
+          <div class="wx-carousel">
+            <div class="wx-slide">
+              <img src="images/award-stage.jpg" alt="冠军登台领奖合影" data-caption="团队与主办方嘉宾在冠军颁奖台合影" />
+              <span class="wx-slide-tag">颁奖盛典</span>
+            </div>
+            <div class="wx-slide">
+              <img src="images/event-props.jpg" alt="赛场创意手持标牌留影" data-caption="“万物皆可3D · 该世界由我生成”现场留影" />
+              <span class="wx-slide-tag">赛场打卡</span>
+            </div>
+            <div class="wx-slide">
+              <img src="images/event-group.jpg" alt="黑客松全体参赛团队大合影" data-caption="V2Fun「房间异想」3D AI黑客松获奖与参赛团队合影" />
+              <span class="wx-slide-tag">赛事合影</span>
+            </div>
+          </div>
+          <div class="wx-swipe-bar">
+            <span class="wx-swipe-hint">&lt;&lt;&lt; 向左滑动（比赛现场及颁奖环节）</span>
+            <span class="wx-swipe-arrows">
+              <button class="swipe-nav-btn" type="button" data-dir="-1" aria-label="上一张">‹</button>
+              <button class="swipe-nav-btn" type="button" data-dir="1" aria-label="下一张">›</button>
+            </span>
+          </div>
+        </div>
+
+        <!-- 01 赛事背景 -->
+        <div class="wx-sec-header">
+          <div class="wx-sec-left">
+            <span class="wx-sec-num">01</span>
+            <h2 class="wx-sec-title">赛事背景</h2>
+          </div>
+          <span class="wx-sec-en">Competition</span>
+        </div>
+
+        <p class="wx-p">
+          本届赛事由V2Fun与After Loop联合主办，以<strong>“造一间不存在的房间”</strong>为创作主题，鼓励参赛者运用人工智能工具，将想象中的空间转化为可以观看、探索和游玩的三维内容。赛事面向社会各界开放，参赛者中既有研究生、博士生和已经走上工作岗位的社会工作者，也有来自各类美术院校以及上海交通大学的学生。面对经验与专业背景各不相同的参赛团队，上海视觉艺术学院未来设计学院创新实验班的三名大一新生从自己熟悉的生活出发，把一间普通客厅、一只好奇的猫和一套能够即时生成道具的游戏机制组合在一起，最终站上了冠军领奖台。
+        </p>
+
+        <blockquote class="wx-callout">
+          未来设计学院创新实验班三名大一新生组队参赛并夺得冠军，为上海视觉艺术学院赢得荣誉。
+        </blockquote>
+
+        <!-- 02 创作缘起 -->
+        <div class="wx-sec-header">
+          <div class="wx-sec-left">
+            <span class="wx-sec-num">02</span>
+            <h2 class="wx-sec-title">创作缘起</h2>
+          </div>
+          <span class="wx-sec-en">Inspiration</span>
+        </div>
+
+        <p class="wx-p">
+          比赛举行前两天，《复仇者联盟5》主创来到上海开展宣传活动，影片将于12月16日上映。熟悉的超级英雄形象再次出现在城市的影院、商场和社交媒体中，美式漫画鲜明的线条、饱满的色彩与夸张的动态表现，也随之成为许多年轻人热议的视觉语言。白雪公组的获奖作品同样采用<strong>美漫三渲二风格</strong>。阳光洒进客厅，沙发、地毯和书架以立体空间展开，轮廓与色块却保留着漫画作品的明快感；三花猫的表情和动作被适度放大，使整个房间既有真实空间的纵深，也充满动画画面才有的生命力。
+        </p>
+
+        <p class="wx-p">
+          这一画风由队长<strong>王子豪</strong>提出。王子豪本人十分喜欢美漫，他希望作品在进入玩家视线的第一刻，就能呈现出年轻、鲜活和富有冲击力的气质。队员们一致同意后，美漫三渲二成为整款游戏的视觉基调。它与当下上海正在升温的美漫氛围彼此呼应，也让一间原本平常的客厅脱离了写实场景的束缚，成为可以容纳夸张动作、幽默情节和自由探索的游戏舞台。
+        </p>
+
+        <p class="wx-p">
+          游戏最初的想法，来自<strong>符紫婷</strong>对家中猫的日常观察。她发现，猫每天都会在房间里巡视，走到沙发旁要停下来看一看，路过茶几时又忍不住伸出爪子。人在家中生活，家具各有用途，物品也都有固定的位置；换成猫的眼睛去看，沙发可以攀爬，书架仿佛高崖，茶几上的玻璃杯随时可能被推到边缘，一间再熟悉不过的房间，忽然处处藏着新的可能。符紫婷由此提出，<strong>让玩家跟随一只猫进入房间，以宠物的第三视角重新认识日常生活空间</strong>。
+        </p>
+
+        <p class="wx-p">
+          团队最初讨论过艺术交互空间等多个方向。由于三位队员都喜欢玩游戏，大家最终决定把想法做成一款可以亲自操作的游戏。符紫婷的生活观察为作品找到了入口，王子豪随后提出了<strong>“融合机”</strong>的创意机制，使玩家在探索房间的过程中，还能够不断创造新的道具。生活经验与技术想象在讨论中逐渐汇合，《喵的，坏了！》的雏形也由此形成：玩家扮演一只趁主人出门独自在家的三花猫，在五分钟内探索房间、制造麻烦，并利用融合机改变每一局的玩法。
+        </p>
+
+        <p class="wx-p">
+          从想法走向成品，需要把策划、美术、程序、声音和展示逐一落实。<strong>王子豪</strong>先完成平面美术设计，确定房间、猫与人物的整体面貌，<strong>卜凡赫</strong>再将设计转化为游戏中的三维建模资产，并完成角色绑定。王子豪同时主导融合机制和引擎运行，使玩家选中的物品能够在游戏过程中被即时生成为新的三维道具。<strong>符紫婷</strong>负责游戏策划、声音设计和平面视觉，为作品补齐节奏、氛围与对外呈现的形象。三位同学利用紧张的课余时间投入创作，轮流接力推进各项制作，并在老师的指导下不断调整和测试，最终完成了这款能够完整运行和游玩的作品。
+        </p>
+
+        <!-- 团队幕后创作 4 图横滑（拆分原 2x2 拼图） -->
+        <div class="wx-carousel-wrap" data-carousel="bts">
+          <div class="wx-carousel">
+            <div class="wx-slide">
+              <img src="images/bts-discuss-1.jpg" alt="团队现场研讨方案" data-caption="团队围绕玩法与美术风格展开现场讨论" />
+              <span class="wx-slide-tag">方案打磨</span>
+            </div>
+            <div class="wx-slide">
+              <img src="images/bts-discuss-2.jpg" alt="与现场导师交流" data-caption="参赛团队与现场导师及组织方交流探讨" />
+              <span class="wx-slide-tag">导师交流</span>
+            </div>
+            <div class="wx-slide">
+              <img src="images/bts-mentor.jpg" alt="赛场间隙沟通创意" data-caption="利用间隙时间梳理演示节奏与互动体验" />
+              <span class="wx-slide-tag">协作沟通</span>
+            </div>
+            <div class="wx-slide">
+              <img src="images/bts-coding.jpg" alt="全神贯注开发与测试" data-caption="三位新生接力推进建模、引擎开发与实机测试" />
+              <span class="wx-slide-tag">接力开发</span>
+            </div>
+          </div>
+          <div class="wx-swipe-bar">
+            <span class="wx-swipe-hint">&lt;&lt;&lt; 向左滑动（团队在比赛现场创作与交流）</span>
+            <span class="wx-swipe-arrows">
+              <button class="swipe-nav-btn" type="button" data-dir="-1" aria-label="上一张">‹</button>
+              <button class="swipe-nav-btn" type="button" data-dir="1" aria-label="下一张">›</button>
+            </span>
+          </div>
+        </div>
+
+        <!-- 03 获奖作品 -->
+        <div class="wx-sec-header">
+          <div class="wx-sec-left">
+            <span class="wx-sec-num">03</span>
+            <h2 class="wx-sec-title">获奖作品</h2>
+          </div>
+          <span class="wx-sec-en">Winning Work</span>
+        </div>
+
+        <p class="wx-p">
+          《喵的，坏了！》的故事发生在主人出门后的五分钟里。玩家以第三视角操控一只三花猫，在客厅、书架和电脑桌之间自由穿行，可以抓挠家具、推倒摆件，也可以跑到电脑前，替主人给老板、家人或朋友发送捣蛋消息。五分钟结束以后，系统会根据物品价格和损坏程度列出一张损失清单，并将财物损失与“精神损失费”一并计算，最终给出从D到SSS的评级。严肃的账单与猫咪闯下的祸形成鲜明对照，也成为游戏最具喜剧效果的部分。
+        </p>
+
+        <!-- 拆分原1x3长条：主视觉全宽聚焦呈现 -->
+        <div class="artwork-spotlight">
+          <img src="images/game-key-visual.jpg" alt="《喵的，坏了！》MEOW, BUSTED 主视觉海报" data-caption="《喵的，坏了！》MEOW, BUSTED 主视觉海报" />
+          <div class="artwork-meta">
+            <span class="artwork-name">《喵的，坏了！》（MEOW, BUSTED）</span>
+            <span class="artwork-sub">主视觉海报</span>
+          </div>
+        </div>
+
+        <p class="wx-p">
+          作品的核心创新在于<strong>“融合机”</strong>。玩家将任意两件物品叼入机器后，游戏会在运行过程中调用<strong>V2Fun开发者平台API</strong>，根据所选材料即时生成一件新的3D道具。生成的道具随后进入八套物理玩法中的一种，开箱后便可直接使用，也可以收入背包等待合适的时机。材料组合不同，得到的工具和行动方式也随之改变。<span class="wx-underline">人工智能在这里不再只是赛前制作素材的工具，而是进入了游戏运行的内部，成为玩家每一局都可以亲自触发的创作环节。</span>
+        </p>
+
+        <!-- 客厅场景与冠军海报独立横滑 -->
+        <div class="wx-carousel-wrap" data-carousel="art">
+          <div class="wx-carousel">
+            <div class="wx-slide full">
+              <img src="images/game-scene-room.jpg" alt="美漫三渲二风格客厅游戏场景" data-caption="美漫三渲二风格客厅场景：阳光、沙发与猫咪视角下的探索空间" />
+              <span class="wx-slide-tag">游戏场景 · 客厅空间</span>
+            </div>
+            <div class="wx-slide full">
+              <img src="images/game-champion-poster.jpg" alt="《喵的，坏了！》冠军海报" data-caption="《喵的，坏了！》冠军纪念视觉海报" />
+              <span class="wx-slide-tag">冠军创意海报</span>
+            </div>
+          </div>
+          <div class="wx-swipe-bar">
+            <span class="wx-swipe-hint">&lt;&lt;&lt; 向左滑动（游戏场景与冠军海报）</span>
+            <span class="wx-swipe-arrows">
+              <button class="swipe-nav-btn" type="button" data-dir="-1" aria-label="上一张">‹</button>
+              <button class="swipe-nav-btn" type="button" data-dir="1" aria-label="下一张">›</button>
+            </span>
+          </div>
+        </div>
+
+        <p class="wx-p">
+          这一设计使同一间房间拥有了不断变化的可能。家具还是那些家具，猫还是那只猫，但只要玩家选择不同的材料，新的道具便会带来新的行动路线和新的破坏方式。团队将年轻创作者的想象力写进游戏机制之中，也让玩家从单纯的使用者变成参与创造的人。对于一款以房间为舞台的作品而言，空间的边界没有改变，空间内部发生的故事却可以一次次重新开始。
+        </p>
+
+        <p class="wx-p">
+          在轻松幽默的外表之下，作品也寄托了团队对年轻人生活状态的观察。现实中的房间需要保持整洁，学习和生活中的许多事情也要求人们谨慎克制；进入游戏以后，玩家可以暂时变成一只无忧无虑的猫，在五分钟里四处探索、任性闯祸，再看着一张煞有介事的损失清单完成结算。美漫画风带来的明亮色彩、融合机带来的意外惊喜，以及猫咪视角带来的亲切感，共同构成了一段短暂而畅快的解压体验。
+        </p>
+
+        <!-- 视频插入位置美化为微信视频卡片 -->
+        <div class="wx-video-card">
+          <div class="wx-video-poster">
+            <img src="images/game-scene-room.jpg" alt="《喵的，坏了！》剧情动画与实机演示视频封面" />
+            <div class="wx-video-overlay">
+              <div class="wx-play-circle"><div class="wx-play-triangle"></div></div>
+              <div class="wx-video-title">《喵的，坏了！》剧情动画与实机演示</div>
+            </div>
+          </div>
+          <div class="wx-video-note">
+            <span>视频插入位置：正式发布时在公众号后台或秀米中单独上传插入</span>
+            <span class="wx-video-badge">视频号 / 实机演示</span>
+          </div>
+        </div>
+
+        <!-- 04 团队分工 -->
+        <div class="wx-sec-header">
+          <div class="wx-sec-left">
+            <span class="wx-sec-num">04</span>
+            <h2 class="wx-sec-title">团队分工</h2>
+          </div>
+          <span class="wx-sec-en">Team Credits</span>
+        </div>
+
+        <div class="team-card">
+          <div class="team-row">
+            <div class="team-member">
+              <span>王子豪</span>
+              <span class="team-role-pill">队长</span>
+            </div>
+            <div class="team-tasks">项目统筹、美术指导、系统策划、引擎开发、交互设计</div>
+          </div>
+          <div class="team-row">
+            <div class="team-member"><span>符紫婷</span></div>
+            <div class="team-tasks">游戏策划、声音设计、平面视觉、作品宣发</div>
+          </div>
+          <div class="team-row">
+            <div class="team-member"><span>卜凡赫</span></div>
+            <div class="team-tasks">三维建模、角色绑定、数值策划、路演演讲</div>
+          </div>
+          <div class="team-row">
+            <div class="team-member"><span>共同完成</span></div>
+            <div class="team-tasks">接力制作、游戏测试</div>
+          </div>
+        </div>
+
+        <!-- 结语（对齐参考推文尾部收束风格） -->
+        <p class="wx-p">
+          未来设计学院创新实验班三名大一新生凭借《喵的，坏了！》夺得冠军，既为上海视觉艺术学院赢得荣誉，也展现了未来设计学院学生在人工智能时代主动学习、勇于创造的青春风貌。从观察家中猫咪的生活细节，到将美漫视觉语言与V2Fun API融合机制带入游戏，<span class="wx-underline">他们用一次完整的团队创作证明，年轻人的想象力只要找到合适的表达方式，便能够走出课堂，走上更大的舞台。</span>
+        </p>
+
+        <div class="wx-credits">
+          <p>供稿｜符紫婷</p>
+          <p>班级｜未来实验班</p>
+          <p>学院｜上海视觉艺术学院 未来设计学院</p>
+        </div>
+      </div>
+
+      <footer class="wx-bottom-bar">
+        <span>阅读 1000+</span>
+        <div class="wx-actions">
+          <span class="wx-action-btn" id="likeBtn">♥ 赞 <span id="likeCount">68</span></span>
+          <span class="wx-action-btn" id="starBtn">✦ 在看 <span id="starCount">42</span></span>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+
+  <script>
+    // 桌面/手机视口切换
+    const shell = document.getElementById('wxShell');
+    const btnDesktop = document.getElementById('btnDesktop');
+    const btnMobile = document.getElementById('btnMobile');
+
+    btnDesktop.addEventListener('click', () => {
+      shell.classList.remove('mobile-mode');
+      btnDesktop.classList.add('active');
+      btnMobile.classList.remove('active');
+    });
+
+    btnMobile.addEventListener('click', () => {
+      shell.classList.add('mobile-mode');
+      btnMobile.classList.add('active');
+      btnDesktop.classList.remove('active');
+    });
+
+    // 横滑图集按钮导航
+    document.querySelectorAll('.wx-carousel-wrap').forEach((wrap) => {
+      const track = wrap.querySelector('.wx-carousel');
+      wrap.querySelectorAll('.swipe-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dir = Number(btn.dataset.dir || 1);
+          const step = Math.round(track.clientWidth * 0.85);
+          track.scrollBy({ left: dir * step, behavior: 'smooth' });
+        });
+      });
+    });
+
+    // 图片点击放大
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCap = document.getElementById('lightboxCap');
+
+    document.querySelectorAll('.wx-article img').forEach((img) => {
+      if (img.closest('.wx-video-poster')) return;
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxCap.textContent = img.dataset.caption || img.alt || '';
+        lightboxCap.style.display = lightboxCap.textContent ? 'block' : 'none';
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    // 底部点赞/在看交互演示
+    function bindCounter(btnId, countId) {
+      const btn = document.getElementById(btnId);
+      const num = document.getElementById(countId);
+      btn.addEventListener('click', () => {
+        const active = btn.classList.toggle('liked');
+        num.textContent = String(Number(num.textContent) + (active ? 1 : -1));
+      });
+    }
+    bindCounter('likeBtn', 'likeCount');
+    bindCounter('starBtn', 'starCount');
+  </script>
+</body>
+</html>
