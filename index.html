@@ -552,49 +552,34 @@
       font-weight: 600;
     }
 
-    .team-card {
-      margin: 14px 0 22px;
-      border: 1px solid #eaecef;
-      border-radius: 8px;
-      background: #fafafa;
-      overflow: hidden;
+    .wx-team-list {
+      margin: 18px 0 22px;
+      padding: 4px 0 4px 14px;
+      border-left: 2px solid #e5e5ea;
     }
 
-    .team-row {
-      padding: 12px 16px;
-      border-bottom: 1px solid #ededf0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+    .wx-team-heading {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--wx-text-strong);
+      letter-spacing: 0.4px;
     }
 
-    .team-row:last-child {
-      border-bottom: none;
-      background: #f4f4f6;
-    }
-
-    .team-member {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .wx-team-item {
+      margin: 0 0 6px;
       font-size: 15.5px;
-      font-weight: 600;
-      color: #222;
+      line-height: 1.75;
+      color: var(--wx-text-body);
     }
 
-    .team-role-pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 4px;
-      background: #111;
-      color: #fff;
+    .wx-team-item:last-child {
+      margin-bottom: 0;
     }
 
-    .team-tasks {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: rgb(110, 106, 106);
+    .wx-team-item strong {
+      color: var(--wx-text-strong);
+      font-weight: 600;
     }
 
     .wx-credits {
@@ -886,32 +871,18 @@
           </div>
         </div>
 
-        <div class="team-card">
-          <div class="team-row">
-            <div class="team-member">
-              <span>王子豪</span>
-              <span class="team-role-pill">队长</span>
-            </div>
-            <div class="team-tasks">项目统筹、美术指导、系统策划、引擎开发、交互设计</div>
-          </div>
-          <div class="team-row">
-            <div class="team-member"><span>符紫婷</span></div>
-            <div class="team-tasks">游戏策划、声音设计、平面视觉、作品宣发</div>
-          </div>
-          <div class="team-row">
-            <div class="team-member"><span>卜凡赫</span></div>
-            <div class="team-tasks">三维建模、角色绑定、数值策划、路演演讲</div>
-          </div>
-          <div class="team-row">
-            <div class="team-member"><span>共同完成</span></div>
-            <div class="team-tasks">接力制作、游戏测试</div>
-          </div>
+        <div class="wx-team-list">
+          <p class="wx-team-heading">团队分工</p>
+          <p class="wx-team-item"><strong>王子豪（队长）：</strong>项目统筹、美术指导、系统策划、引擎开发、交互设计</p>
+          <p class="wx-team-item"><strong>符紫婷：</strong>游戏策划、声音设计、平面视觉、作品宣发</p>
+          <p class="wx-team-item"><strong>卜凡赫：</strong>三维建模、角色绑定、数值策划、路演演讲</p>
+          <p class="wx-team-item"><strong>共同完成：</strong>接力制作、游戏测试</p>
         </div>
 
         <!-- 升华结尾 -->
-        <blockquote class="wx-callout">
-          从大一新生的临时组队出发，到将生活观察、美漫视觉与 AI 实时生成技术融为一体，《喵的，坏了！》不仅为学校赢得荣誉，也生动展现了未来设计学院学子在人工智能时代敢想敢创的青春风貌。当年轻的想象力找到恰当的表达方式，课堂之外同样能够走上更广阔的舞台。
-        </blockquote>
+        <p class="wx-p">
+          从大一新生的临时组队出发，到将生活观察、美漫视觉与 AI 实时生成技术融为一体，《喵的，坏了！》不仅为学校赢得荣誉，也生动展现了未来设计学院学子在人工智能时代敢想敢创的青春风貌。<span class="wx-underline">当年轻的想象力找到恰当的表达方式，课堂之外同样能够走上更广阔的舞台。</span>
+        </p>
 
         <div class="wx-credits">
           <p>供稿｜符紫婷</p>
