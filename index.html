@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>让想象住进房间｜上视觉未来设计学院创新实验班三名大一新生夺得V2Fun「房间异想」3D AI黑客松冠军</title>
+  <title>黑客松夺冠｜未来设计学院大一新生《喵的，坏了！》折桂</title>
   <style>
     :root {
       --wx-bg: #f3f3f5;
@@ -16,7 +16,6 @@
       --wx-border: #ececef;
       --wx-accent: #111111;
       --wx-comic-warm: #f59e0b;
-      --wx-comic-purple: #6d28d9;
       --wx-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
     }
 
@@ -34,7 +33,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 顶部预览控制栏（仅网页查看辅助，非公众号正文） */
+    /* 顶部预览控制栏 */
     .preview-toolbar {
       position: sticky;
       top: 0;
@@ -125,7 +124,6 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
     }
 
-    /* 微信顶部状态条 */
     .wx-topbar {
       display: flex;
       align-items: center;
@@ -159,13 +157,12 @@
       letter-spacing: -0.5px;
     }
 
-    /* 正文区域 */
     .wx-article {
       padding: 22px 20px 28px;
     }
 
     .wx-title {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-size: 22px;
       line-height: 1.42;
       font-weight: 600;
@@ -180,7 +177,7 @@
       gap: 10px;
       font-size: 14px;
       line-height: 20px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       color: var(--wx-text-muted);
     }
 
@@ -198,7 +195,6 @@
       color: #666;
     }
 
-    /* 学院顶栏视觉条（呼应参考推文极简视觉风格） */
     .siva-banner {
       display: flex;
       align-items: center;
@@ -226,13 +222,12 @@
       background: var(--wx-comic-warm);
     }
 
-    /* 单图排版 */
     .wx-figure {
       margin: 0 0 18px;
     }
 
     .wx-figure.hero-figure {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .wx-figure img {
@@ -240,11 +235,6 @@
       width: 100%;
       height: auto;
       cursor: zoom-in;
-      transition: transform 0.25s ease;
-    }
-
-    .wx-figure.rounded img {
-      border-radius: 6px;
     }
 
     .wx-figure.hero-figure img {
@@ -259,9 +249,8 @@
       color: rgb(131, 125, 125);
     }
 
-    /* 参考推文标准正文段落 */
     .wx-p {
-      margin: 0 0 16px;
+      margin: 0 0 15px;
       padding: 0;
       font-size: 17px;
       line-height: 1.8;
@@ -286,10 +275,9 @@
       text-underline-offset: 4px;
     }
 
-    /* 核心荣誉引语卡 */
     .wx-callout {
-      margin: 18px 0 22px;
-      padding: 14px 16px;
+      margin: 16px 0 20px;
+      padding: 13px 16px;
       background: #fafafa;
       border-left: 3px solid #111111;
       border-radius: 0 6px 6px 0;
@@ -300,10 +288,9 @@
       text-align: justify;
     }
 
-    /* 章节标题（呼应未来设计学院极简学术+设计感） */
     .wx-sec-header {
-      margin: 30px 0 16px;
-      padding-bottom: 10px;
+      margin: 28px 0 15px;
+      padding-bottom: 9px;
       border-bottom: 1px solid #e9e9ec;
       display: flex;
       align-items: baseline;
@@ -347,9 +334,9 @@
       font-weight: 500;
     }
 
-    /* 公众号横向滑动图集（参考 Pentawards 推文核心交互组件） */
+    /* 横滑图集 */
     .wx-carousel-wrap {
-      margin: 18px 0 22px;
+      margin: 16px 0 20px;
       position: relative;
     }
 
@@ -445,9 +432,8 @@
       border-color: #111;
     }
 
-    /* 美漫作品主视觉特别展示 */
     .artwork-spotlight {
-      margin: 20px 0 22px;
+      margin: 18px 0 20px;
       border: 1px solid #ececef;
       border-radius: 8px;
       overflow: hidden;
@@ -482,9 +468,8 @@
       color: #888;
     }
 
-    /* 实机演示视频卡片（替换原docx占位表格） */
     .wx-video-card {
-      margin: 22px 0;
+      margin: 18px 0 22px;
       border: 1px solid #e6e6eb;
       border-radius: 10px;
       overflow: hidden;
@@ -500,7 +485,7 @@
     .wx-video-poster img {
       display: block;
       width: 100%;
-      height: 210px;
+      height: 200px;
       object-fit: cover;
       opacity: 0.86;
     }
@@ -520,8 +505,8 @@
     }
 
     .wx-play-circle {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.22);
       border: 1.5px solid rgba(255, 255, 255, 0.85);
@@ -567,9 +552,8 @@
       font-weight: 600;
     }
 
-    /* 团队分工极简名录卡片 */
     .team-card {
-      margin: 14px 0 24px;
+      margin: 14px 0 22px;
       border: 1px solid #eaecef;
       border-radius: 8px;
       background: #fafafa;
@@ -577,11 +561,11 @@
     }
 
     .team-row {
-      padding: 13px 16px;
+      padding: 12px 16px;
       border-bottom: 1px solid #ededf0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .team-row:last-child {
@@ -613,10 +597,9 @@
       color: rgb(110, 106, 106);
     }
 
-    /* 结尾落款（对齐未来设计学院公众号尾注） */
     .wx-credits {
-      margin-top: 28px;
-      padding-top: 18px;
+      margin-top: 24px;
+      padding-top: 16px;
       border-top: 1px dashed #e2e2e6;
       font-size: 14px;
       line-height: 1.9;
@@ -627,9 +610,8 @@
       margin: 0;
     }
 
-    /* 微信底部互动区模拟 */
     .wx-bottom-bar {
-      margin-top: 24px;
+      margin-top: 20px;
       padding: 14px 20px 20px;
       border-top: 1px solid #f0f0f2;
       display: flex;
@@ -659,7 +641,6 @@
       font-weight: 600;
     }
 
-    /* 图片放大 Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -718,7 +699,7 @@
   <div class="preview-toolbar">
     <div class="toolbar-left">
       <span class="toolbar-badge">公众号排版预览</span>
-      <span>未来设计学院 · 《喵的，坏了！》黑客松夺冠新闻稿</span>
+      <span>未来设计学院 · 《喵的，坏了！》精简版</span>
     </div>
     <div class="toolbar-controls">
       <button class="mode-btn active" id="btnDesktop" type="button">电脑端 677px</button>
@@ -737,8 +718,8 @@
       </header>
 
       <div class="wx-article">
-        <!-- 文章标题与公众号元信息 -->
-        <h1 class="wx-title">让想象住进房间｜上视觉未来设计学院创新实验班三名大一新生夺得V2Fun「房间异想」3D AI黑客松冠军</h1>
+        <!-- 短标题：黑客松置于最前 -->
+        <h1 class="wx-title">黑客松夺冠｜未来设计学院大一新生《喵的，坏了！》折桂</h1>
         <div class="wx-meta">
           <a class="account-link" href="javascript:void(0)">未来设计学院</a>
           <span>2026年12月15日</span>
@@ -746,7 +727,7 @@
           <span class="tag-pill">原创排版</span>
         </div>
 
-        <!-- 首图视觉（拆分原拼图左上冠军合影高清呈现 + 学院条幅） -->
+        <!-- 首图：先说得奖 -->
         <div class="siva-banner">
           <span class="siva-banner-tag"><span class="siva-banner-dot"></span> SIVA 未来设计学院 · 赛事捷报</span>
           <span>V2FUN 3D AI HACKATHON</span>
@@ -756,12 +737,12 @@
           <figcaption class="wx-caption">SIVA白雪公组在比赛现场及颁奖环节</figcaption>
         </figure>
 
-        <!-- 导语（对齐参考推文：首行缩进2em + 重点黑字下划线） -->
+        <!-- 导语：先说得奖 -->
         <p class="wx-p">
-          2026年12月12日，<strong>V2Fun「房间异想 ONE ROOM, INFINITE WORLDS」3D AI黑客松</strong>在上海模速第三空间举行。<span class="wx-underline">上海视觉艺术学院未来设计学院创新实验班三名大一新生王子豪、符紫婷、卜凡赫组成的“SIVA白雪公组”，凭借原创3D物理沙盒游戏《喵的，坏了！》（MEOW, BUSTED）夺得冠军，为学校赢得荣誉。</span>
+          2026年12月12日，<strong>V2Fun「房间异想 ONE ROOM, INFINITE WORLDS」3D AI黑客松</strong>在上海模速第三空间落下帷幕。<span class="wx-underline">上海视觉艺术学院未来设计学院未来实验班三名大一新生王子豪、符紫婷、卜凡赫组成的“SIVA白雪公组”，凭借原创3D物理沙盒游戏《喵的，坏了！》（MEOW, BUSTED）夺得本届赛事冠军，为学校赢得荣誉。</span>
         </p>
 
-        <!-- 现场与颁奖横滑图集（呼应参考推文 <<< 向左滑动 交互） -->
+        <!-- 现场与颁奖横滑图集 -->
         <div class="wx-carousel-wrap" data-carousel="award">
           <div class="wx-carousel">
             <div class="wx-slide">
@@ -786,53 +767,37 @@
           </div>
         </div>
 
-        <!-- 01 赛事背景 -->
+        <!-- 01 赛制速览 -->
         <div class="wx-sec-header">
           <div class="wx-sec-left">
             <span class="wx-sec-num">01</span>
-            <h2 class="wx-sec-title">赛事背景</h2>
+            <h2 class="wx-sec-title">赛事赛制</h2>
           </div>
-          <span class="wx-sec-en">Competition</span>
+          <span class="wx-sec-en">Format</span>
         </div>
 
         <p class="wx-p">
-          本届赛事由V2Fun与After Loop联合主办，以<strong>“造一间不存在的房间”</strong>为创作主题，鼓励参赛者运用人工智能工具，将想象中的空间转化为可以观看、探索和游玩的三维内容。赛事面向社会各界开放，参赛者中既有研究生、博士生和已经走上工作岗位的社会工作者，也有来自各类美术院校以及上海交通大学的学生。面对经验与专业背景各不相同的参赛团队，上海视觉艺术学院未来设计学院创新实验班的三名大一新生从自己熟悉的生活出发，把一间普通客厅、一只好奇的猫和一套能够即时生成道具的游戏机制组合在一起，最终站上了冠军领奖台。
+          本届黑客松由V2Fun与After Loop联合主办，以<strong>“造一间不存在的房间”</strong>为创作主题，要求参赛者在有限时间内借助人工智能工具，打造可供观看、探索与游玩的3D交互空间。赛事面向社会各界开放，同台竞技的既有研究生、博士生及一线从业者，也有来自各高校与美术院校的团队，现场创意与技术比拼十分激烈。
         </p>
 
-        <blockquote class="wx-callout">
-          未来设计学院创新实验班三名大一新生组队参赛并夺得冠军，为上海视觉艺术学院赢得荣誉。
-        </blockquote>
-
-        <!-- 02 创作缘起 -->
+        <!-- 02 临时组队获奖 + 指导老师跟进 -->
         <div class="wx-sec-header">
           <div class="wx-sec-left">
             <span class="wx-sec-num">02</span>
-            <h2 class="wx-sec-title">创作缘起</h2>
+            <h2 class="wx-sec-title">团队突围与导师跟进</h2>
           </div>
-          <span class="wx-sec-en">Inspiration</span>
+          <span class="wx-sec-en">Team &amp; Mentorship</span>
         </div>
 
         <p class="wx-p">
-          比赛举行前两天，《复仇者联盟5》主创来到上海开展宣传活动，影片将于12月16日上映。熟悉的超级英雄形象再次出现在城市的影院、商场和社交媒体中，美式漫画鲜明的线条、饱满的色彩与夸张的动态表现，也随之成为许多年轻人热议的视觉语言。白雪公组的获奖作品同样采用<strong>美漫三渲二风格</strong>。阳光洒进客厅，沙发、地毯和书架以立体空间展开，轮廓与色块却保留着漫画作品的明快感；三花猫的表情和动作被适度放大，使整个房间既有真实空间的纵深，也充满动画画面才有的生命力。
+          面对经验丰富的跨界选手，三名大一新生<strong>临时组队</strong>迎战，从自己熟悉的日常生活破题：<strong>符紫婷</strong>提议“以猫的第三视角重新观察客厅”，<strong>王子豪</strong>敲定鲜明的美漫三渲二画风与核心“融合机”机制，<strong>卜凡赫</strong>接力完成三维建模与角色绑定。三位同学利用紧张的课余时间轮流接力开发，最终交出一款可完整实机运行的作品，一举站上最高领奖台。
         </p>
 
         <p class="wx-p">
-          这一画风由队长<strong>王子豪</strong>提出。王子豪本人十分喜欢美漫，他希望作品在进入玩家视线的第一刻，就能呈现出年轻、鲜活和富有冲击力的气质。队员们一致同意后，美漫三渲二成为整款游戏的视觉基调。它与当下上海正在升温的美漫氛围彼此呼应，也让一间原本平常的客厅脱离了写实场景的束缚，成为可以容纳夸张动作、幽默情节和自由探索的游戏舞台。
+          从前期创意孵化到现场路演展示，<strong>学院指导老师全程跟进项目进度</strong>，在玩法节奏、视觉呈现、实机测试与答辩表达等环节给予细致的点拨与打磨，帮助团队在短时间内完成从想法原型到成熟冠军作品的关键跨越。
         </p>
 
-        <p class="wx-p">
-          游戏最初的想法，来自<strong>符紫婷</strong>对家中猫的日常观察。她发现，猫每天都会在房间里巡视，走到沙发旁要停下来看一看，路过茶几时又忍不住伸出爪子。人在家中生活，家具各有用途，物品也都有固定的位置；换成猫的眼睛去看，沙发可以攀爬，书架仿佛高崖，茶几上的玻璃杯随时可能被推到边缘，一间再熟悉不过的房间，忽然处处藏着新的可能。符紫婷由此提出，<strong>让玩家跟随一只猫进入房间，以宠物的第三视角重新认识日常生活空间</strong>。
-        </p>
-
-        <p class="wx-p">
-          团队最初讨论过艺术交互空间等多个方向。由于三位队员都喜欢玩游戏，大家最终决定把想法做成一款可以亲自操作的游戏。符紫婷的生活观察为作品找到了入口，王子豪随后提出了<strong>“融合机”</strong>的创意机制，使玩家在探索房间的过程中，还能够不断创造新的道具。生活经验与技术想象在讨论中逐渐汇合，《喵的，坏了！》的雏形也由此形成：玩家扮演一只趁主人出门独自在家的三花猫，在五分钟内探索房间、制造麻烦，并利用融合机改变每一局的玩法。
-        </p>
-
-        <p class="wx-p">
-          从想法走向成品，需要把策划、美术、程序、声音和展示逐一落实。<strong>王子豪</strong>先完成平面美术设计，确定房间、猫与人物的整体面貌，<strong>卜凡赫</strong>再将设计转化为游戏中的三维建模资产，并完成角色绑定。王子豪同时主导融合机制和引擎运行，使玩家选中的物品能够在游戏过程中被即时生成为新的三维道具。<strong>符紫婷</strong>负责游戏策划、声音设计和平面视觉，为作品补齐节奏、氛围与对外呈现的形象。三位同学利用紧张的课余时间投入创作，轮流接力推进各项制作，并在老师的指导下不断调整和测试，最终完成了这款能够完整运行和游玩的作品。
-        </p>
-
-        <!-- 团队幕后创作 4 图横滑（拆分原 2x2 拼图） -->
+        <!-- 团队幕后创作 4 图横滑 -->
         <div class="wx-carousel-wrap" data-carousel="bts">
           <div class="wx-carousel">
             <div class="wx-slide">
@@ -841,11 +806,11 @@
             </div>
             <div class="wx-slide">
               <img src="images/bts-discuss-2.jpg" alt="与现场导师交流" data-caption="参赛团队与现场导师及组织方交流探讨" />
-              <span class="wx-slide-tag">导师交流</span>
+              <span class="wx-slide-tag">导师跟进</span>
             </div>
             <div class="wx-slide">
               <img src="images/bts-mentor.jpg" alt="赛场间隙沟通创意" data-caption="利用间隙时间梳理演示节奏与互动体验" />
-              <span class="wx-slide-tag">协作沟通</span>
+              <span class="wx-slide-tag">沟通打磨</span>
             </div>
             <div class="wx-slide">
               <img src="images/bts-coding.jpg" alt="全神贯注开发与测试" data-caption="三位新生接力推进建模、引擎开发与实机测试" />
@@ -853,7 +818,7 @@
             </div>
           </div>
           <div class="wx-swipe-bar">
-            <span class="wx-swipe-hint">&lt;&lt;&lt; 向左滑动（团队在比赛现场创作与交流）</span>
+            <span class="wx-swipe-hint">&lt;&lt;&lt; 向左滑动（团队创作与导师指导现场）</span>
             <span class="wx-swipe-arrows">
               <button class="swipe-nav-btn" type="button" data-dir="-1" aria-label="上一张">‹</button>
               <button class="swipe-nav-btn" type="button" data-dir="1" aria-label="下一张">›</button>
@@ -861,20 +826,19 @@
           </div>
         </div>
 
-        <!-- 03 获奖作品 -->
+        <!-- 03 获奖作品与团队分工 -->
         <div class="wx-sec-header">
           <div class="wx-sec-left">
             <span class="wx-sec-num">03</span>
-            <h2 class="wx-sec-title">获奖作品</h2>
+            <h2 class="wx-sec-title">获奖作品与分工</h2>
           </div>
-          <span class="wx-sec-en">Winning Work</span>
+          <span class="wx-sec-en">Work &amp; Credits</span>
         </div>
 
         <p class="wx-p">
-          《喵的，坏了！》的故事发生在主人出门后的五分钟里。玩家以第三视角操控一只三花猫，在客厅、书架和电脑桌之间自由穿行，可以抓挠家具、推倒摆件，也可以跑到电脑前，替主人给老板、家人或朋友发送捣蛋消息。五分钟结束以后，系统会根据物品价格和损坏程度列出一张损失清单，并将财物损失与“精神损失费”一并计算，最终给出从D到SSS的评级。严肃的账单与猫咪闯下的祸形成鲜明对照，也成为游戏最具喜剧效果的部分。
+          《喵的，坏了！》将故事设定在主人出门后的五分钟内。玩家操控一只调皮的三花猫在美漫风客厅中自由探索，抓挠家具、推倒摆件，甚至跑到电脑前替主人发送“捣蛋消息”。倒计时结束时，系统会生成涵盖财物与“精神损失费”的趣味账单并给出 D 至 SSS 评级，形成鲜明的喜剧反差。
         </p>
 
-        <!-- 拆分原1x3长条：主视觉全宽聚焦呈现 -->
         <div class="artwork-spotlight">
           <img src="images/game-key-visual.jpg" alt="《喵的，坏了！》MEOW, BUSTED 主视觉海报" data-caption="《喵的，坏了！》MEOW, BUSTED 主视觉海报" />
           <div class="artwork-meta">
@@ -884,10 +848,9 @@
         </div>
 
         <p class="wx-p">
-          作品的核心创新在于<strong>“融合机”</strong>。玩家将任意两件物品叼入机器后，游戏会在运行过程中调用<strong>V2Fun开发者平台API</strong>，根据所选材料即时生成一件新的3D道具。生成的道具随后进入八套物理玩法中的一种，开箱后便可直接使用，也可以收入背包等待合适的时机。材料组合不同，得到的工具和行动方式也随之改变。<span class="wx-underline">人工智能在这里不再只是赛前制作素材的工具，而是进入了游戏运行的内部，成为玩家每一局都可以亲自触发的创作环节。</span>
+          作品的核心创新在于<strong>“融合机”机制</strong>：玩家将任意两件物品叼入机器后，游戏会实时调用<strong>V2Fun开发者平台API</strong>即时生成新的3D道具，并随机匹配八套物理玩法之一。<span class="wx-underline">AI不再只是赛前生成素材的辅助，而是进入游戏运行内部，成为玩家每一局都能亲自触发的创造引擎。</span>
         </p>
 
-        <!-- 客厅场景与冠军海报独立横滑 -->
         <div class="wx-carousel-wrap" data-carousel="art">
           <div class="wx-carousel">
             <div class="wx-slide full">
@@ -908,15 +871,7 @@
           </div>
         </div>
 
-        <p class="wx-p">
-          这一设计使同一间房间拥有了不断变化的可能。家具还是那些家具，猫还是那只猫，但只要玩家选择不同的材料，新的道具便会带来新的行动路线和新的破坏方式。团队将年轻创作者的想象力写进游戏机制之中，也让玩家从单纯的使用者变成参与创造的人。对于一款以房间为舞台的作品而言，空间的边界没有改变，空间内部发生的故事却可以一次次重新开始。
-        </p>
-
-        <p class="wx-p">
-          在轻松幽默的外表之下，作品也寄托了团队对年轻人生活状态的观察。现实中的房间需要保持整洁，学习和生活中的许多事情也要求人们谨慎克制；进入游戏以后，玩家可以暂时变成一只无忧无虑的猫，在五分钟里四处探索、任性闯祸，再看着一张煞有介事的损失清单完成结算。美漫画风带来的明亮色彩、融合机带来的意外惊喜，以及猫咪视角带来的亲切感，共同构成了一段短暂而畅快的解压体验。
-        </p>
-
-        <!-- 视频插入位置美化为微信视频卡片 -->
+        <!-- 视频插入位置 -->
         <div class="wx-video-card">
           <div class="wx-video-poster">
             <img src="images/game-scene-room.jpg" alt="《喵的，坏了！》剧情动画与实机演示视频封面" />
@@ -929,15 +884,6 @@
             <span>视频插入位置：正式发布时在公众号后台或秀米中单独上传插入</span>
             <span class="wx-video-badge">视频号 / 实机演示</span>
           </div>
-        </div>
-
-        <!-- 04 团队分工 -->
-        <div class="wx-sec-header">
-          <div class="wx-sec-left">
-            <span class="wx-sec-num">04</span>
-            <h2 class="wx-sec-title">团队分工</h2>
-          </div>
-          <span class="wx-sec-en">Team Credits</span>
         </div>
 
         <div class="team-card">
@@ -962,10 +908,10 @@
           </div>
         </div>
 
-        <!-- 结语（对齐参考推文尾部收束风格） -->
-        <p class="wx-p">
-          未来设计学院创新实验班三名大一新生凭借《喵的，坏了！》夺得冠军，既为上海视觉艺术学院赢得荣誉，也展现了未来设计学院学生在人工智能时代主动学习、勇于创造的青春风貌。从观察家中猫咪的生活细节，到将美漫视觉语言与V2Fun API融合机制带入游戏，<span class="wx-underline">他们用一次完整的团队创作证明，年轻人的想象力只要找到合适的表达方式，便能够走出课堂，走上更大的舞台。</span>
-        </p>
+        <!-- 升华结尾 -->
+        <blockquote class="wx-callout">
+          从大一新生的临时组队出发，到将生活观察、美漫视觉与 AI 实时生成技术融为一体，《喵的，坏了！》不仅为学校赢得荣誉，也生动展现了未来设计学院学子在人工智能时代敢想敢创的青春风貌。当年轻的想象力找到恰当的表达方式，课堂之外同样能够走上更广阔的舞台。
+        </blockquote>
 
         <div class="wx-credits">
           <p>供稿｜符紫婷</p>
@@ -990,7 +936,6 @@
   </div>
 
   <script>
-    // 桌面/手机视口切换
     const shell = document.getElementById('wxShell');
     const btnDesktop = document.getElementById('btnDesktop');
     const btnMobile = document.getElementById('btnMobile');
@@ -1007,7 +952,6 @@
       btnDesktop.classList.remove('active');
     });
 
-    // 横滑图集按钮导航
     document.querySelectorAll('.wx-carousel-wrap').forEach((wrap) => {
       const track = wrap.querySelector('.wx-carousel');
       wrap.querySelectorAll('.swipe-nav-btn').forEach((btn) => {
@@ -1019,7 +963,6 @@
       });
     });
 
-    // 图片点击放大
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCap = document.getElementById('lightboxCap');
@@ -1039,7 +982,6 @@
       if (e.key === 'Escape') lightbox.classList.remove('open');
     });
 
-    // 底部点赞/在看交互演示
     function bindCounter(btnId, countId) {
       const btn = document.getElementById(btnId);
       const num = document.getElementById(countId);
