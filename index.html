@@ -195,33 +195,6 @@
       color: #666;
     }
 
-    .siva-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: #111111;
-      color: #ffffff;
-      border-radius: 6px 6px 0 0;
-      font-size: 11px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }
-
-    .siva-banner-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-    }
-
-    .siva-banner-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--wx-comic-warm);
-    }
-
     .wx-figure {
       margin: 0 0 18px;
     }
@@ -238,7 +211,7 @@
     }
 
     .wx-figure.hero-figure img {
-      border-radius: 0 0 6px 6px;
+      border-radius: 6px;
     }
 
     .wx-caption {
@@ -713,10 +686,6 @@
         </div>
 
         <!-- 首图：先说得奖 -->
-        <div class="siva-banner">
-          <span class="siva-banner-tag"><span class="siva-banner-dot"></span> SIVA 未来设计学院 · 赛事捷报</span>
-          <span>V2FUN 3D AI HACKATHON</span>
-        </div>
         <figure class="wx-figure hero-figure">
           <img src="images/award-trio.jpg" alt="SIVA白雪公组夺得V2Fun房间异想3D AI黑客松冠军" data-caption="SIVA白雪公组夺得V2Fun「房间异想」3D AI黑客松冠军" />
           <figcaption class="wx-caption">SIVA白雪公组在比赛现场及颁奖环节</figcaption>
@@ -836,25 +805,10 @@
           作品的核心创新在于<strong>“融合机”机制</strong>：玩家将任意两件物品叼入机器后，游戏会实时调用<strong>V2Fun开发者平台API</strong>即时生成新的3D道具，并随机匹配八套物理玩法之一。<span class="wx-underline">AI不再只是赛前生成素材的辅助，而是进入游戏运行内部，成为玩家每一局都能亲自触发的创造引擎。</span>
         </p>
 
-        <div class="wx-carousel-wrap" data-carousel="art">
-          <div class="wx-carousel">
-            <div class="wx-slide full">
-              <img src="images/game-scene-room.jpg" alt="美漫三渲二风格客厅游戏场景" data-caption="美漫三渲二风格客厅场景：阳光、沙发与猫咪视角下的探索空间" />
-              <span class="wx-slide-tag">游戏场景 · 客厅空间</span>
-            </div>
-            <div class="wx-slide full">
-              <img src="images/game-champion-poster.jpg" alt="《喵的，坏了！》冠军海报" data-caption="《喵的，坏了！》冠军纪念视觉海报" />
-              <span class="wx-slide-tag">冠军创意海报</span>
-            </div>
-          </div>
-          <div class="wx-swipe-bar">
-            <span class="wx-swipe-hint">&lt;&lt;&lt; 向左滑动（游戏场景与冠军海报）</span>
-            <span class="wx-swipe-arrows">
-              <button class="swipe-nav-btn" type="button" data-dir="-1" aria-label="上一张">‹</button>
-              <button class="swipe-nav-btn" type="button" data-dir="1" aria-label="下一张">›</button>
-            </span>
-          </div>
-        </div>
+        <figure class="wx-figure">
+          <img src="images/game-scene-room.jpg" alt="美漫三渲二风格客厅游戏场景" data-caption="美漫三渲二风格客厅场景：阳光、沙发与猫咪视角下的探索空间" style="border-radius: 6px;" />
+          <figcaption class="wx-caption">《喵的，坏了！》美漫三渲二风格客厅场景</figcaption>
+        </figure>
 
         <!-- 视频插入位置 -->
         <div class="wx-video-card">
